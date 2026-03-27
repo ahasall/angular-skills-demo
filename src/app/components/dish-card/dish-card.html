@@ -1,0 +1,36 @@
+<div class="bg-white rounded-xl shadow-md overflow-hidden transition-all duration-300 hover:shadow-lg flex flex-col h-full border border-gray-100">
+  <div class="relative h-48 overflow-hidden group">
+    <img [src]="dish.image || 'https://images.unsplash.com/photo-1495195129352-aec325b55b65?w=500&q=80'" 
+         [alt]="dish.name"
+         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+    <button (click)="$event.stopPropagation(); onLike()" 
+            class="absolute top-3 right-3 p-2 rounded-full bg-white/80 backdrop-blur-sm shadow-sm transition-all duration-300 hover:bg-white active:scale-90"
+            [class.text-red-500]="dish.liked"
+            [class.text-gray-400]="!dish.liked"
+            [@heartAnimation]="dish.liked ? 1 : 0">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 24 24" stroke="none">
+        <path d="M11.645 20.91l-.007-.003-.022-.012a15.247 15.247 0 01-.383-.218 25.18 25.18 0 01-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3c1.54 0 2.93.651 3.912 1.693C12.58 3.651 13.97 3 15.512 3c2.974 0 5.438 2.322 5.438 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 01-4.244 3.17 15.247 15.247 0 01-.383.219l-.022.012-.007.004-.003.001z" />
+      </svg>
+    </button>
+  </div>
+
+  <div class="p-4 flex flex-col flex-grow">
+    <div class="flex justify-between items-start mb-2 gap-2">
+      <h3 class="text-lg font-semibold text-gray-900 truncate">{{ dish.name }}</h3>
+      <span class="text-lg font-bold text-indigo-600 shrink-0">{{ dish.price | currency:'EUR' }}</span>
+    </div>
+
+    <div class="mt-auto pt-3 flex items-center justify-between">
+      <span [class]="getStatusClass()" class="px-2.5 py-0.5 rounded-full text-xs font-medium">
+        {{ dish.status }}
+      </span>
+      
+      <button (click)="onLike()" 
+              class="text-sm font-medium transition-colors duration-200"
+              [class.text-red-500]="dish.liked"
+              [class.text-gray-500]="!dish.liked">
+        {{ dish.liked ? 'Liked' : 'Like' }}
+      </button>
+    </div>
+  </div>
+</div>
